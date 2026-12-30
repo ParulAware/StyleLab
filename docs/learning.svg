@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="system-ui, sans-serif" font-size="13" fill="#6f5f65" role="img" aria-label="Share of suggested outfits that were liked, by number of ratings">
+<rect width="760" height="360" fill="#fff"/>
+<path d="M56 310.0H610" stroke="#e8dedd"/><text x="46" y="314.0" text-anchor="end">0%</text>
+<path d="M56 240.0H610" stroke="#e8dedd"/><text x="46" y="244.0" text-anchor="end">20%</text>
+<path d="M56 170.0H610" stroke="#e8dedd"/><text x="46" y="174.0" text-anchor="end">40%</text>
+<path d="M56 100.0H610" stroke="#e8dedd"/><text x="46" y="104.0" text-anchor="end">60%</text>
+<path d="M56 30.0H610" stroke="#e8dedd"/><text x="46" y="34.0" text-anchor="end">80%</text>
+<text x="56.0" y="332" text-anchor="middle">0</text>
+<text x="194.5" y="332" text-anchor="middle">12</text>
+<text x="333.0" y="332" text-anchor="middle">24</text>
+<text x="471.5" y="332" text-anchor="middle">36</text>
+<text x="610.0" y="332" text-anchor="middle">48</text>
+<text x="333.0" y="352" text-anchor="middle">Outfits rated</text>
+<path d="M56 177.7H610" stroke="#9a8a8f" stroke-dasharray="4 4"/><text x="620" y="181.7">Chance, 38%</text>
+<polyline points="56.0,179.8 125.2,139.6 194.5,113.7 263.8,94.4 333.0,82.5 402.2,73.1 471.5,69.2 540.8,67.5 610.0,64.3" fill="none" stroke="#561527" stroke-width="2.5"/>
+<circle cx="56.0" cy="179.8" r="3.5" fill="#561527"/>
+<circle cx="125.2" cy="139.6" r="3.5" fill="#561527"/>
+<circle cx="194.5" cy="113.7" r="3.5" fill="#561527"/>
+<circle cx="263.8" cy="94.4" r="3.5" fill="#561527"/>
+<circle cx="333.0" cy="82.5" r="3.5" fill="#561527"/>
+<circle cx="402.2" cy="73.1" r="3.5" fill="#561527"/>
+<circle cx="471.5" cy="69.2" r="3.5" fill="#561527"/>
+<circle cx="540.8" cy="67.5" r="3.5" fill="#561527"/>
+<circle cx="610.0" cy="64.3" r="3.5" fill="#561527"/>
+<text x="620" y="68.3" fill="#561527" font-weight="600">Stylist, 70%</text>
+</svg>

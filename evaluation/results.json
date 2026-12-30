@@ -1,0 +1,51 @@
+{
+  "people": 300,
+  "chance": 0.378,
+  "rows": [
+    {
+      "ratings": 0,
+      "auc": 0.497,
+      "liked_in_top_6": 0.372
+    },
+    {
+      "ratings": 6,
+      "auc": 0.604,
+      "liked_in_top_6": 0.487
+    },
+    {
+      "ratings": 12,
+      "auc": 0.676,
+      "liked_in_top_6": 0.561
+    },
+    {
+      "ratings": 18,
+      "auc": 0.729,
+      "liked_in_top_6": 0.616
+    },
+    {
+      "ratings": 24,
+      "auc": 0.766,
+      "liked_in_top_6": 0.65
+    },
+    {
+      "ratings": 30,
+      "auc": 0.794,
+      "liked_in_top_6": 0.677
+    },
+    {
+      "ratings": 36,
+      "auc": 0.815,
+      "liked_in_top_6": 0.688
+    },
+    {
+      "ratings": 42,
+      "auc": 0.831,
+      "liked_in_top_6": 0.693
+    },
+    {
+      "ratings": 48,
+      "auc": 0.842,
+      "liked_in_top_6": 0.702
+    }
+  ]
+}
