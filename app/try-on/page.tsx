@@ -12,7 +12,7 @@ import { goesWellWith } from "@/lib/insights";
 import { modelById, MODELS } from "@/lib/models";
 import { addToOutfit, inOrder, today } from "@/lib/outfit";
 import { suggest, variety } from "@/lib/stylist";
-import { dress, findResult, type Person } from "@/lib/try-on";
+import { dress, findResult, readyMade, type Person, type ReadyMade } from "@/lib/try-on";
 import { CATEGORIES, CATEGORY_LABEL, OCCASIONS, type Garment, type Look, type Occasion } from "@/lib/types";
 
 export default function TryOn() {
@@ -29,6 +29,7 @@ export default function TryOn() {
   const [editing, setEditing] = useState<Look>();
   const [name, setName] = useState("");
   const [occasion, setOccasion] = useState<Occasion>("Casual");
+  const [examples, setExamples] = useState<ReadyMade[]>([]);
   const opened = useRef(false);
   const agreed = useRef("");
   const mixes = useRef<{ list: Garment[][]; next: number }>({ list: [], next: 0 });
@@ -39,6 +40,8 @@ export default function TryOn() {
   const outfitKey = outfit.map((g) => g.id).join(), who = isMe ? photo.id : model.id;
 
   useEffect(() => { fetch("/api/ai-try-on").then((r) => r.json()).then(setSetup).catch(() => setSetup({ enabled: false, local: false })); }, []);
+
+  useEffect(() => { if (ready) readyMade(garmentMap).then(setExamples); }, [ready, garmentMap]);
 
   // Opened from another screen with clothes (?items=) or a saved look (?look=).
   useEffect(() => {
@@ -59,6 +62,11 @@ export default function TryOn() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, outfitKey, who]);
 
+  async function showExample(e: ReadyMade) {
+    setDialog(undefined);
+    await saveProfile({ person: e.person });
+    setOutfit(e.items);
+  }
   const toggle = (g: Garment) => setOutfit(outfit.some((o) => o.id === g.id) ? outfit.filter((o) => o.id !== g.id) : addToOutfit(outfit, g));
 
   function surprise() {
@@ -160,6 +168,16 @@ export default function TryOn() {
             {outfit.length > 0 && <button className="btn quiet" disabled={busy} onClick={() => setOutfit([])}>Clear</button>}
           </div>
         </section>
+        {!outfit.length && examples.length > 0 && (
+          <section className="examples"><h2>See a finished try-on</h2>
+            <div>{examples.slice(0, 4).map((e) => (
+              <button key={e.key} disabled={busy} onClick={() => showExample(e)}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <span className="model-photo"><img src={`/tryons/${e.key}.webp`} alt="" /></span><span>{e.items.map((g) => g.name).join(", ")}</span>
+              </button>
+            ))}</div>
+          </section>
+        )}
         {matches.length > 0 && (
           <section className="matches"><h2>Goes well with</h2>
             <div>{matches.map((g) => <button key={g.id} className="rack-item" aria-label={`Add ${g.name}`} title={g.name} disabled={busy} onClick={() => toggle(g)}><BlobImage blob={g.image} alt="" /></button>)}</div>
@@ -184,8 +202,11 @@ export default function TryOn() {
                 <li>Refresh this page.</li>
               </ol>
             </>
-          ) : <p>New try-ons aren&apos;t available on this site. You can still open the outfits that were already made, build your own and save them as looks.</p>}
-          <button className="btn primary" onClick={() => setDialog(undefined)}>Close</button>
+          ) : <p>New try-ons use a small daily allowance of free GPU time, so they only run on the maker&apos;s computer. You can still see a finished one, build outfits and save them as looks.</p>}
+          <div className="row">
+            {!setup?.local && examples.length > 0 && <button className="btn primary" onClick={() => showExample(examples[0])}>See a finished try-on</button>}
+            <button className={`btn ${!setup?.local && examples.length > 0 ? "" : "primary"}`} onClick={() => setDialog(undefined)}>Close</button>
+          </div>
         </Dialog>
       )}
       {dialog === "consent" && (
@@ -197,7 +218,7 @@ export default function TryOn() {
       {dialog === "save" && (
         <Dialog size="small" title="Save look" onClose={() => setDialog(undefined)}>
           <form onSubmit={save} className="fields">
-            <label>Name<input autoFocus value={name} maxLength={60} placeholder={`${occasion} look`} onChange={(e) => setName(e.target.value)} /></label>
+            <label>Name<input data-focus value={name} maxLength={60} placeholder={`${occasion} look`} onChange={(e) => setName(e.target.value)} /></label>
             <div><span className="label">Occasion</span><Chips label="Occasion" options={OCCASIONS} value={occasion} onChange={setOccasion} /></div>
             <button className="btn primary">Save look</button>
           </form>

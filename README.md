@@ -2,6 +2,8 @@
 
 A digital closet that dresses a person in your clothes, plans your week and learns what you like.
 
+**[Open the live app](https://style-lab-kappa.vercel.app)**, then choose **Try on** and **See a finished try-on**.
+
 <table><tr>
 <td width="36%"><img src="docs/try-on.gif" alt="Dragging a slider between a model in base layers and the same model in a floral dress and heels"></td>
 <td><img src="docs/home.jpg" alt="StyleLab home page with a large fashion photo and today's outfit"></td>

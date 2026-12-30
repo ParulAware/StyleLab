@@ -57,7 +57,7 @@ export default function CollectionPage() {
       {mode === "rename" && (
         <Dialog title="Rename collection" size="small" onClose={() => setMode(undefined)}>
           <form className="fields" onSubmit={async (e) => { e.preventDefault(); if (name.trim()) { await saveCollection({ ...c, name: name.trim() }); setMode(undefined); } }}>
-            <label>Name<input autoFocus value={name} maxLength={40} onChange={(e) => setName(e.target.value)} /></label><button className="btn primary">Save name</button>
+            <label>Name<input data-focus value={name} maxLength={40} onChange={(e) => setName(e.target.value)} /></label><button className="btn primary">Save name</button>
           </form>
         </Dialog>
       )}

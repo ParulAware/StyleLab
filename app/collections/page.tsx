@@ -30,7 +30,7 @@ export default function Collections() {
             await saveCollection({ id, name: name.trim(), lookIds: [], pinIds: [], createdAt: Date.now() });
             router.push(`/collections/${id}`);
           }}>
-            <label>Name<input autoFocus required value={name} maxLength={40} placeholder="Goa, March" onChange={(e) => setName(e.target.value)} /></label>
+            <label>Name<input data-focus required value={name} maxLength={40} placeholder="Goa, March" onChange={(e) => setName(e.target.value)} /></label>
             <button className="btn primary">Create collection</button>
           </form>
         </Dialog>

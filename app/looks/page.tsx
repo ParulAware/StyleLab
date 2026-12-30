@@ -58,7 +58,7 @@ export default function Looks() {
             <div className="stack">
               <ul className="item-list">{items.map((g) => <li key={g.id}><BlobImage blob={g.image} alt="" /><span>{g.name}</span></li>)}</ul>
               {items.length < open.garmentIds.length && <p className="note">Some of these clothes are no longer in your closet.</p>}
-              <p className="note">{open.occasion}{collections.some((c) => c.lookIds.includes(open.id)) && `. In ${collections.filter((c) => c.lookIds.includes(open.id)).map((c) => c.name).join(", ")}`}</p>
+              <p className="note">{open.occasion}{collections.some((c) => c.lookIds.includes(open.id)) && `. Collection: ${collections.filter((c) => c.lookIds.includes(open.id)).map((c) => c.name).join(", ")}`}</p>
               <div className="row">
                 <Link className="btn primary" href={`/try-on?look=${open.id}`}>Open in try-on</Link>
                 <button className="btn" disabled={!items.length || wornToday} onClick={() => wearToday(items)}>{wornToday ? "Worn today" : "Wear today"}</button>

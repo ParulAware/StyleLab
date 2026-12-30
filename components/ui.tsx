@@ -77,6 +77,7 @@ export function Dialog({ title, onClose, children, size }: { title: string; onCl
   useEffect(() => {
     const d = ref.current!;
     if (!d.open) d.showModal();
+    d.querySelector<HTMLElement>("[data-focus]")?.focus(); // otherwise the Close button gets it
     return () => d.close();
   }, []);
   return (

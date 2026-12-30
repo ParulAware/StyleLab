@@ -12,6 +12,15 @@ let shipped: Promise<Set<string>> | undefined;
 const shippedResults = () =>
   (shipped ??= fetch("/tryons/index.json", { cache: "no-store" }).then((r) => r.json()).then((l: string[]) => new Set(l)).catch(() => new Set<string>()));
 
+export interface ReadyMade { key: string; person: string; items: Garment[] }
+/** Try-ons that came with the project, for visitors who can't make new ones. Skips any whose clothes were removed. */
+export async function readyMade(closet: Map<string, Garment>): Promise<ReadyMade[]> {
+  return [...(await shippedResults())].flatMap((key) => {
+    const [person, ...ids] = key.split("__"), items = ids.map((id) => closet.get(id));
+    return modelById.has(person) && items.every((g) => g !== undefined) ? [{ key, person, items }] : [];
+  });
+}
+
 /** The finished picture, if this exact outfit was already made. */
 export async function findResult(person: Person, outfit: Garment[]): Promise<Blob | undefined> {
   const key = keyFor(person, outfit);
